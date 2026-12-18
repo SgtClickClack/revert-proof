@@ -1,0 +1,44 @@
+{
+  "name": "revert-proof",
+  "version": "1.0.0",
+  "description": "Verify that your tests actually fail when the production fix is reverted, using an isolated git worktree.",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "bin": {
+    "revert-proof": "./dist/src/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "testing",
+    "revert-proof",
+    "ai-coding",
+    "ci-cd",
+    "git",
+    "tdd",
+    "mutation-testing",
+    "cli"
+  ],
+  "author": "Julian Gilbert-Roberts",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SgtClickClack/revert-proof.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
