@@ -20,15 +20,17 @@ Built for engineering teams and AI-assisted coding workflows where vacuous or ov
 
 ## Quick Start
 
+Run directly from GitHub (builds automatically via `prepare`):
+
 ```bash
 # Verify your latest commit against HEAD~1
-npx revert-proof --test "npm test"
+npx github:SgtClickClack/revert-proof --test "npm test"
 
 # Verify a feature branch against main (e.g. in CI or before opening a PR)
-npx revert-proof --base origin/main --test "pytest tests/unit/"
+npx github:SgtClickClack/revert-proof --base origin/main --test "pytest tests/unit/"
 
 # Machine-readable JSON output for AI coding agents and CI gates
-npx revert-proof --base origin/main --test "npm test" --json
+npx github:SgtClickClack/revert-proof --base origin/main --test "npm test" --json
 ```
 
 ## GitHub Actions Example
@@ -48,7 +50,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npx revert-proof --base origin/${{ github.base_ref }} --test "npm test"
+      - run: npx github:SgtClickClack/revert-proof --base origin/${{ github.base_ref }} --test "npm test"
 ```
 
 ## Options
